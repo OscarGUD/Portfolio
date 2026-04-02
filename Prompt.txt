@@ -1,0 +1,50 @@
+Crea una landing page tipo portfolio para Oscar Gabriel Uribe Durán, Desarrollador Web Full Stack con 3 años de experiencia. La página debe tener una estética oscura y elegante (dark mode), con una paleta basada en negro y gris carbón con un acento en cian eléctrico o azul cobalto.
+Stack técnico:
+
+Next.js 16 con App Router
+Tailwind CSS 4 para todos los estilos (sin CSS custom salvo variables de color)
+TypeScript estricto en todos los componentes
+Componentes en /app con arquitectura limpia por secciones
+
+SEO — implementar obligatoriamente:
+
+generateMetadata() en el layout raíz con título, descripción, keywords, Open Graph y Twitter Card
+robots.ts y sitemap.ts generados automáticamente con Next.js
+Etiquetas semánticas correctas: <header>, <main>, <section>, <footer>, <nav> con atributos aria-label
+Imágenes con el componente <Image /> de Next.js con alt descriptivo y priority en el hero
+Fuentes con next/font para evitar layout shift (CLS = 0)
+Structured Data (JSON-LD) con schema tipo Person que incluya nombre, profesión, ubicación y links
+lang="es" en el <html> y meta viewport correctos
+
+Requisitos de diseño:
+
+Tipografía monospace o display para títulos, sans-serif limpia para cuerpo (ambas vía next/font)
+Detalles visuales que guiñen al código: { }, < />, efecto typewriter en el hero
+Microinteracciones: hover effects y transiciones suaves con clases de Tailwind
+Totalmente responsiva (mobile-first con breakpoints de Tailwind)
+Scroll suave entre secciones con scroll-smooth
+
+Secciones (cada una como Server Component separado):
+
+Hero — Nombre: "Oscar Gabriel Uribe Durán". Efecto typewriter con: "Full Stack Developer", "React & Node.js", "Builder of Scalable Web Apps". Tagline: "Transformando requisitos complejos en soluciones técnicas innovadoras". CTA: "Ver mis proyectos". Links: GitHub, LinkedIn, correo.
+Sobre mí — Texto: "Desarrollador Web Full Stack con 3 años de experiencia en el diseño, desarrollo e implementación de aplicaciones web escalables. He trabajado en sistemas ERP, gestión logística, integración de APIs y desarrollo de interfaces responsivas. Autodidacta comprometido con el aprendizaje continuo." Ubicación: Jalisco, México. Disponible para trabajo remoto.
+Experiencia — Tarjeta para: CargoBici (Barcelona, España — Remoto) | Dic 2022 – Dic 2025 | Full Stack Developer. Bullets: sistema ERP web, módulo de logística con mapas interactivos, Quasar + Express.js + Firebase, Google Cloud APIs, Firestore, Cloud Storage.
+Proyectos / Portfolio — Grid de tarjetas con nombre, descripción breve, badges de tecnologías y links a GitHub/demo. Al menos 3 tarjetas placeholder con tecnologías reales del stack de Oscar.
+Habilidades — Tags o íconos divididos en 4 categorías:
+
+Frontend: React.js, Vue.js, Quasar, TypeScript, JavaScript ES6+, HTML5, CSS3, SASS, Tailwind CSS, Next.js
+Backend & DB: Node.js, Express.js, PHP, Firebase, MySQL, MongoDB, Prisma ORM, RESTful APIs
+Cloud & Tools: Git, GitHub, Google Cloud Platform, Google Maps API, Postman
+Soft Skills: Autodidacta, Trabajo remoto, Resolución de problemas, Adaptabilidad
+
+
+Contacto — Sección limpia con el título "¿Tienes un proyecto en mente? Hablemos." y datos con íconos:
+
+📧 oscarprogweb@gmail.com
+💼 linkedin.com/in/oscar-gabriel-uribe-duran-0a375824a
+📍 Jalisco, México
+📞 +52 331 868 1471
+
+
+
+El resultado debe sentirse como la página de un desarrollador senior con criterio visual propio. Sin librerías de UI genéricas (no shadcn, no MUI), todo construido con Tailwind CSS 4 puro.

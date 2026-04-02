@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  /* Charcoal palette - backgrounds */
+  --color-charcoal-950: #05050a;
+  --color-charcoal-900: #0a0a0f;
+  --color-charcoal-800: #12121a;
+  --color-charcoal-700: #1a1a26;
+  --color-charcoal-600: #22223a;
+  --color-charcoal-500: #2a2a4a;
+
+  /* Accent colors */
+  --color-cyan-accent: #00d4ff;
+  --color-cobalt: #0052d4;
+  --color-cyan-glow: rgba(0, 212, 255, 0.15);
+
+  /* Text colors */
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #a0a0b8;
+  --color-text-muted: #6b6b85;
+
+  /* Font families - will be set by next/font CSS variables */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'Courier New', monospace;
+
+  /* Spacing scale additions */
+  --spacing-section: 6rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-charcoal-600);
+  }
+
+  body {
+    background-color: var(--color-charcoal-900);
+    color: var(--color-text-primary);
+  }
+
+  ::selection {
+    background-color: var(--color-cyan-accent);
+    color: var(--color-charcoal-900);
+  }
+}
+
+/* Stagger children animation utility */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@utility stagger-1 { animation-delay: 0.1s; }
+@utility stagger-2 { animation-delay: 0.2s; }
+@utility stagger-3 { animation-delay: 0.3s; }
+@utility stagger-4 { animation-delay: 0.4s; }
+@utility stagger-5 { animation-delay: 0.5s; }
