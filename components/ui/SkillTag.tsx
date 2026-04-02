@@ -6,7 +6,16 @@ interface SkillTagProps {
 
 export default function SkillTag({ skill }: SkillTagProps) {
   return (
-    <span className="inline-block bg-charcoal-800 text-text-secondary text-sm font-mono px-3 py-1.5 rounded-lg border border-charcoal-600 hover:border-cyan-accent/40 hover:text-cyan-accent transition-colors duration-200 cursor-default">
+    <span
+      className="inline-block text-[11px] text-black px-2 py-0.5 cursor-default"
+      style={{
+        background: '#c0c0c0',
+        border: '2px solid',
+        borderColor: '#ffffff #808080 #808080 #ffffff',
+        boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #404040',
+        fontFamily: 'Tahoma, Verdana, sans-serif',
+      }}
+    >
       {skill}
     </span>
   )

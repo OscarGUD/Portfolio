@@ -55,12 +55,13 @@ export default function TypewriterEffect({
 
   return (
     <span
-      className="text-cyan-accent font-mono"
+      className="font-mono text-[#000080] font-bold"
       aria-label={phrases.join(', ')}
+      style={{ fontFamily: 'Courier New, monospace' }}
     >
       <span aria-hidden="true">
         {currentText}
-        <span className="animate-pulse">|</span>
+        <span className="animate-blink">_</span>
       </span>
     </span>
   )

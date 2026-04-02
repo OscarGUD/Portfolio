@@ -7,45 +7,57 @@ interface ExperienceCardProps {
 
 export default function ExperienceCard({ entry }: ExperienceCardProps) {
   return (
-    <article className="relative pl-8">
-      {/* Timeline dot */}
+    <article
+      style={{
+        background: '#c0c0c0',
+        border: '2px solid',
+        borderColor: '#ffffff #808080 #808080 #ffffff',
+        boxShadow: '2px 2px 0 #404040, inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+      }}
+    >
+      {/* Title bar */}
       <div
-        className="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-cyan-accent shadow-[0_0_8px_var(--color-cyan-accent)]"
-        aria-hidden="true"
-      />
-
-      {/* Content */}
-      <div className="bg-charcoal-800 border border-charcoal-600 rounded-xl p-6 hover:border-cyan-accent/30 transition-colors duration-300">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-3">
-          <div>
-            <h3 className="font-mono text-lg font-semibold text-text-primary">
-              {entry.role}
-            </h3>
-            <p className="text-cyan-accent font-medium text-sm">
-              {entry.company}
-            </p>
-            <p className="text-text-muted text-sm">
-              {entry.location}{entry.remote && ' · Remoto'}
-            </p>
-          </div>
-          <time
-            dateTime={`${entry.startDate}/${entry.endDate}`}
-            className="text-text-muted text-sm font-mono shrink-0 sm:text-right"
-          >
-            {entry.period}
-          </time>
+        className="flex items-center justify-between px-2 py-1"
+        style={{ background: 'linear-gradient(90deg, #000080 0%, #1084d0 60%, #2a8fdf 100%)' }}
+      >
+        <div className="flex items-center gap-2">
+          <span aria-hidden="true">💼</span>
+          <span className="text-white text-xs font-bold">{entry.company} — {entry.role}</span>
         </div>
+        <time
+          dateTime={`${entry.startDate}/${entry.endDate}`}
+          className="text-white text-[10px] font-mono"
+        >
+          {entry.period}
+        </time>
+      </div>
 
-        {/* Bullets */}
-        <ul className="space-y-2">
-          {entry.bullets.map((bullet, index) => (
-            <li key={index} className="flex items-start gap-2 text-text-secondary text-sm">
-              <span className="text-cyan-accent mt-1 shrink-0 font-mono text-xs" aria-hidden="true">▸</span>
-              {bullet}
-            </li>
-          ))}
-        </ul>
+      {/* Body */}
+      <div className="p-3">
+        {/* Location badge */}
+        <p className="text-[10px] text-[#404040] mb-3">
+          📍 {entry.location}{entry.remote && ' · Remoto'}
+        </p>
+
+        {/* Bullets in a sunken text area */}
+        <div
+          className="p-2"
+          style={{
+            background: '#ffffff',
+            border: '2px solid',
+            borderColor: '#808080 #ffffff #ffffff #808080',
+            boxShadow: 'inset 1px 1px 0 #404040, inset -1px -1px 0 #dfdfdf',
+          }}
+        >
+          <ul className="space-y-1.5">
+            {entry.bullets.map((bullet, index) => (
+              <li key={index} className="flex items-start gap-2 text-[11px] text-black">
+                <span className="text-[#000080] font-bold shrink-0" aria-hidden="true">▶</span>
+                {bullet}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </article>
   )

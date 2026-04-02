@@ -3,62 +3,139 @@ import { personalInfo } from '@/lib/data'
 import SectionHeading from '@/components/ui/SectionHeading'
 import AnimateOnScroll from '@/components/ui/AnimateOnScroll'
 
+// Win2K window helper
+function Win2KWindow({ title, icon, children }: { title: string; icon?: string; children: React.ReactNode }) {
+  return (
+    <div
+      style={{
+        background: '#c0c0c0',
+        border: '2px solid',
+        borderColor: '#ffffff #808080 #808080 #ffffff',
+        boxShadow: '2px 2px 0 #404040, inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080',
+      }}
+    >
+      {/* Title bar */}
+      <div
+        className="flex items-center gap-2 px-2 py-1"
+        style={{ background: 'linear-gradient(90deg, #000080 0%, #1084d0 60%, #2a8fdf 100%)' }}
+        aria-hidden="true"
+      >
+        {icon && <span className="text-sm">{icon}</span>}
+        <span className="text-white text-xs font-bold">{title}</span>
+      </div>
+      {/* Body */}
+      <div className="p-3">
+        {children}
+      </div>
+    </div>
+  )
+}
+
 export default function About() {
   return (
     <section
       id="about"
       aria-label="Sobre mí"
-      className="py-20 px-4 md:px-6 lg:px-8"
+      className="py-10 px-4 md:px-8"
+      style={{ background: '#008080' }}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <SectionHeading>Sobre mí</SectionHeading>
 
         <AnimateOnScroll>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Bio */}
-          <div className="space-y-4">
-            <p className="text-text-secondary text-lg leading-relaxed">
-              {personalInfo.bio}
-            </p>
-
-            {/* Location + Remote badge */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <span className="flex items-center gap-2 text-text-muted text-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                {personalInfo.location}
-              </span>
-
-              {personalInfo.availableRemote && (
-                <span className="inline-flex items-center gap-1.5 border border-cyan-accent/30 text-cyan-accent text-xs font-mono px-3 py-1.5 rounded-full">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-accent animate-pulse" aria-hidden="true" />
-                  Disponible para trabajo remoto
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Bio window */}
+            <Win2KWindow title="sobre_mi.txt — Bloc de notas" icon="📄">
+              <div
+                className="p-3 text-[11px] leading-relaxed text-black"
+                style={{
+                  background: '#ffffff',
+                  border: '2px solid',
+                  borderColor: '#808080 #ffffff #ffffff #808080',
+                  boxShadow: 'inset 1px 1px 0 #404040, inset -1px -1px 0 #dfdfdf',
+                  fontFamily: 'Courier New, monospace',
+                  minHeight: 140,
+                }}
+              >
+                {personalInfo.bio}
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {personalInfo.availableRemote && (
+                  <span
+                    className="text-[10px] px-2 py-0.5 font-bold text-black"
+                    style={{
+                      background: '#c0c0c0',
+                      border: '2px solid',
+                      borderColor: '#ffffff #808080 #808080 #ffffff',
+                      boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #404040',
+                    }}
+                  >
+                    ● Disponible para trabajo remoto
+                  </span>
+                )}
+                <span
+                  className="text-[10px] px-2 py-0.5 font-bold text-black"
+                  style={{
+                    background: '#c0c0c0',
+                    border: '2px solid',
+                    borderColor: '#ffffff #808080 #808080 #ffffff',
+                    boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #404040',
+                  }}
+                >
+                  📍 {personalInfo.location}
                 </span>
-              )}
-            </div>
-          </div>
+              </div>
+            </Win2KWindow>
 
-          {/* Code block aesthetic */}
-          <div className="bg-charcoal-800 border border-charcoal-600 rounded-xl p-6 font-mono text-sm" aria-hidden="true">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="w-3 h-3 rounded-full bg-red-500/60" />
-              <span className="w-3 h-3 rounded-full bg-yellow-500/60" />
-              <span className="w-3 h-3 rounded-full bg-green-500/60" />
-              <span className="ml-2 text-text-muted text-xs">about.ts</span>
-            </div>
-            <div className="space-y-1 text-text-secondary">
-              <p><span className="text-cobalt">const</span> <span className="text-cyan-accent">developer</span> = {'{'}</p>
-              <p className="pl-4"><span className="text-text-muted">name:</span> <span className="text-green-400">&quot;Oscar Uribe&quot;</span>,</p>
-              <p className="pl-4"><span className="text-text-muted">experience:</span> <span className="text-orange-400">3</span>,</p>
-              <p className="pl-4"><span className="text-text-muted">remote:</span> <span className="text-cobalt">true</span>,</p>
-              <p className="pl-4"><span className="text-text-muted">location:</span> <span className="text-green-400">&quot;Jalisco, MX&quot;</span>,</p>
-              <p className="pl-4"><span className="text-text-muted">learning:</span> <span className="text-cobalt">always</span>,</p>
-              <p>{'}'}</p>
-            </div>
+            {/* Registro del sistema / Properties dialog */}
+            <Win2KWindow title="Propiedades del Sistema — Oscar.exe" icon="💻">
+              <table className="w-full text-[11px] border-collapse">
+                <tbody>
+                  {[
+                    { label: 'Nombre', value: personalInfo.name },
+                    { label: 'Función', value: personalInfo.role },
+                    { label: 'Experiencia', value: '3 años' },
+                    { label: 'Ubicación', value: personalInfo.location },
+                    { label: 'Remoto', value: personalInfo.availableRemote ? 'Sí' : 'No' },
+                    { label: 'Email', value: personalInfo.email },
+                  ].map(({ label, value }) => (
+                    <tr key={label}>
+                      <td
+                        className="py-1 pr-3 font-bold text-black align-top"
+                        style={{ borderBottom: '1px solid #d4d0c8', width: '40%' }}
+                      >
+                        {label}:
+                      </td>
+                      <td
+                        className="py-1 text-[#000080] align-top"
+                        style={{ borderBottom: '1px solid #d4d0c8' }}
+                      >
+                        {value}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {/* OK / Cancel buttons */}
+              <div className="flex justify-end gap-2 mt-4">
+                {['Aceptar', 'Cancelar', 'Aplicar'].map((btn) => (
+                  <button
+                    key={btn}
+                    className="px-4 py-1 text-[11px] font-bold text-black"
+                    style={{
+                      background: '#c0c0c0',
+                      border: '2px solid',
+                      borderColor: '#ffffff #808080 #808080 #ffffff',
+                      boxShadow: 'inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #404040',
+                      minWidth: 64,
+                    }}
+                  >
+                    {btn}
+                  </button>
+                ))}
+              </div>
+            </Win2KWindow>
           </div>
-        </div>
         </AnimateOnScroll>
       </div>
     </section>

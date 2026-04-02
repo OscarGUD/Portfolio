@@ -9,25 +9,18 @@ export default function Experience() {
     <section
       id="experience"
       aria-label="Experiencia profesional"
-      className="py-20 px-4 md:px-6 lg:px-8 bg-charcoal-950/50"
+      className="py-10 px-4 md:px-8"
+      style={{ background: '#d4d0c8' }}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <SectionHeading>Experiencia</SectionHeading>
 
-        {/* Timeline */}
         <AnimateOnScroll>
-        <div className="relative">
-          {/* Vertical line */}
-          <div
-            className="absolute left-1.5 top-0 bottom-0 w-px bg-charcoal-600"
-            aria-hidden="true"
-          />
-          <div className="space-y-8">
+          <div className="space-y-5">
             {experienceItems.map((entry, index) => (
               <ExperienceCard key={index} entry={entry} />
             ))}
           </div>
-        </div>
         </AnimateOnScroll>
       </div>
     </section>

@@ -9,7 +9,7 @@ import Contact from '@/components/sections/Contact'
 
 export default function Home() {
   return (
-    <>
+    <div style={{ background: '#008080', minHeight: '100vh' }}>
       <Navbar />
       <main>
         <Hero />
@@ -20,6 +20,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

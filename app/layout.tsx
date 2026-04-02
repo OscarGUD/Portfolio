@@ -1,19 +1,6 @@
 import type { Metadata } from 'next'
-import { JetBrains_Mono, Inter } from 'next/font/google'
 import './globals.css'
 import JsonLd from '@/components/seo/JsonLd'
-
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
-  display: 'swap',
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains-mono',
-  subsets: ['latin'],
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://oscar-uribe.dev'),
@@ -77,11 +64,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="es"
-      className={`scroll-smooth dark ${inter.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="bg-charcoal-900 text-text-primary font-sans antialiased">
+    <html lang="es" className="scroll-smooth">
+      <body className="font-sans">
         <JsonLd />
         {children}
       </body>

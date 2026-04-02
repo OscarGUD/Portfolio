@@ -9,17 +9,18 @@ export default function Projects() {
     <section
       id="projects"
       aria-label="Proyectos y portfolio"
-      className="py-20 px-4 md:px-6 lg:px-8"
+      className="py-10 px-4 md:px-8"
+      style={{ background: '#008080' }}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <SectionHeading>Proyectos</SectionHeading>
 
         <AnimateOnScroll>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projectItems.map((project, index) => (
-            <ProjectCard key={index} project={project} />
-          ))}
-        </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {projectItems.map((project, index) => (
+              <ProjectCard key={index} project={project} />
+            ))}
+          </div>
         </AnimateOnScroll>
       </div>
     </section>
